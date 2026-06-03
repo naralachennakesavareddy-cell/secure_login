@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure User Access Control System">
+  <title>Aegis - Secure Login System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated background orbs -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header with title -->
+    <header class="app-header">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>AEGIS SECURE</span>
+      </div>
+    </header>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <main class="main-card glass">
+      <!-- 1. LOGIN SCREEN -->
+      <section id="login-screen" class="screen">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Please sign in to access your secure panel</p>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-identifier">Username or Email</label>
+            <input type="text" id="login-identifier" required placeholder="Enter username or email" autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <span>Sign In</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <div class="screen-footer">
+          <span>Don't have an account?</span>
+          <button id="go-to-register" class="btn-link">Create one</button>
+        </div>
+      </section>
+
+      <!-- 2. REGISTRATION SCREEN -->
+      <section id="register-screen" class="screen hidden">
+        <h2>Create Secure Account</h2>
+        <p class="subtitle">Register to establish your encrypted profile</p>
+
+        <form id="register-form">
+          <div class="form-group">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" required placeholder="alphanumeric, 3-20 chars" autocomplete="off">
+            <span class="field-hint">Alphanumeric characters only, no spaces.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" required placeholder="you@example.com" autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" required placeholder="••••••••" autocomplete="new-password">
+            
+            <!-- Password Strength meter -->
+            <div class="password-strength-container">
+              <div class="strength-bars">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+              </div>
+              <span id="strength-text" class="strength-text">Too Short</span>
+              <ul class="strength-requirements">
+                <li id="req-length" class="req-item invalid">At least 8 characters</li>
+                <li id="req-case" class="req-item invalid">Uppercase & lowercase letters</li>
+                <li id="req-number" class="req-item invalid">At least one number</li>
+                <li id="req-special" class="req-item invalid">At least one special character</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-confirm-password">Confirm Password</label>
+            <input type="password" id="reg-confirm-password" required placeholder="••••••••" autocomplete="new-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="register-btn">
+            <span>Register Account</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+          </button>
+        </form>
+
+        <div class="screen-footer">
+          <span>Already have an account?</span>
+          <button id="go-to-login" class="btn-link">Sign In</button>
+        </div>
+      </section>
+
+
+
+      <!-- 4. USER DASHBOARD PANEL -->
+      <section id="dashboard-screen" class="screen hidden">
+        <div class="dashboard-header">
+          <div>
+            <h2>Secure Environment</h2>
+            <p class="subtitle">Logged in successfully</p>
+          </div>
+          <button id="logout-btn" class="btn btn-secondary btn-sm">
+            <span>Log Out</span>
+          </button>
+        </div>
+
+        <div class="user-badge-card glass-inner">
+          <div class="user-avatar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <div class="user-info-text">
+            <h3 id="dash-username">Username</h3>
+            <p id="dash-email">email@example.com</p>
+          </div>
+        </div>
+
+
+      </section>
+
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
